@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Social Media Autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-small">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#logo-grad2)"/>
+            <path d="M12 20L18 14L24 20L18 26L12 20Z" fill="white"/>
+            <defs>
+              <linearGradient id="logo-grad2" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>Autopilot</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/>
+            <rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/>
+            <rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-view="content">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Content</span>
+        </a>
+        <a href="#" class="nav-item" data-view="schedule">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Schedule</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="uploadTrigger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            New Post
+          </button>
+        </div>
+      </header>
+
+      <div class="view-panel active" id="viewDashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="statPosts">0</span>
+            <span class="stat-label">Total Posts</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statScheduled">0</span>
+            <span class="stat-label">Scheduled</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statPublished">0</span>
+            <span class="stat-label">Published</span>
+          </div>
+        </div>
+        <section class="recent-section">
+          <h2>Recent Posts</h2>
+          <div class="content-grid" id="contentGrid">
+            <!-- Content cards injected by JS -->
+          </div>
+        </section>
+      </div>
+
+      <div class="view-panel" id="viewContent">
+        <div class="content-list" id="contentList">
+          <!-- Full content list -->
+        </div>
+      </div>
+
+      <div class="view-panel" id="viewSchedule">
+        <div class="schedule-view">
+          <div class="schedule-calendar-placeholder">
+            <p>Calendar view placeholder — posts with scheduled dates shown below</p>
+          </div>
+          <div class="scheduled-posts" id="scheduledPosts">
+            <!-- Scheduled items -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Upload / Create Post Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-upload">
+      <div class="modal-header">
+        <h2>Create New Post</h2>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <p>Drop images or videos here, or <span class="upload-browse">browse</span></p>
+        </div>
+        <div class="upload-preview" id="uploadPreview"></div>
+        <div class="form-group">
+          <label for="postCaption">Caption</label>
+          <div class="caption-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="generateCaption">
+              ✨ Generate with AI
+            </button>
+          </div>
+          <textarea id="postCaption" rows="4" placeholder="Write your caption or generate with AI..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postSchedule">Schedule</label>
+            <input type="datetime-local" id="postSchedule">
+          </div>
+          <div class="form-group">
+            <label>Platforms</label>
+            <div class="platform-chips">
+              <label class="chip"><input type="checkbox" name="platform" value="instagram" checked> Instagram</label>
+              <label class="chip"><input type="checkbox" name="platform" value="facebook"> Facebook</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-action="cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="savePost">Save Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Post</h2>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="edit-preview" id="editPreview"></div>
+        <div class="form-group">
+          <label for="editCaption">Caption</label>
+          <button type="button" class="btn btn-outline btn-sm" id="regenerateCaption">✨ Regenerate</button>
+          <textarea id="editCaption" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editSchedule">Schedule</label>
+          <input type="datetime-local" id="editSchedule">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-action="cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="updatePost">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
